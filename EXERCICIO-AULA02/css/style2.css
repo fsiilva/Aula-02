@@ -1,0 +1,71 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+  font-family: sans-serif;
+}
+
+.slider-container {
+  width: 600px; /* Largura do contêiner do slide */
+  height: 400px; /* Altura do contêiner do slide */
+  overflow: hidden; /* Esconde as imagens que estão fora da área visível */
+  border: 5px solid #333;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  position: relative; /* Necessário para posicionar o .image-slider */
+}
+
+.image-slider {
+  display: flex; /* Coloca as imagens lado a lado */
+  width: 500%; /* (Número de imagens * 100%) - 5 imagens * 100% = 500% */
+  height: 100%;
+  animation: slideAnimation 20s infinite linear; /* Duração da animação, repetição, tipo de timing */
+}
+
+.image-slider img {
+  width: 100%; /* Cada imagem ocupa 100% da largura do seu pai (.image-slider) dentro da sua parte */
+  height: 100%;
+  object-fit: cover; /* Garante que a imagem cubra o espaço sem distorção */
+  flex-shrink: 0; /* Impede que as imagens encolham */
+}
+
+/* Animação para o slide */
+@keyframes slideAnimation {
+  0% {
+    transform: translateX(0); /* Inicia na primeira imagem */
+  }
+  16% {
+    transform: translateX(0); /* Permanece na primeira imagem por um tempo */
+  }
+  20% {
+    transform: translateX(-100%); /* Desliza para a segunda imagem */
+  }
+  36% {
+    transform: translateX(-100%); /* Permanece na segunda imagem */
+  }
+  40% {
+    transform: translateX(-200%); /* Desliza para a terceira imagem */
+  }
+  56% {
+    transform: translateX(-200%); /* Permanece na terceira imagem */
+  }
+  60% {
+    transform: translateX(-300%); /* Desliza para a quarta imagem */
+  }
+  76% {
+    transform: translateX(-300%); /* Permanece na quarta imagem */
+  }
+  80% {
+    transform: translateX(-400%); /* Desliza para a quinta imagem */
+  }
+  96% {
+    transform: translateX(-400%); /* Permanece na quinta imagem */
+  }
+  100% {
+    transform: translateX(
+      0
+    ); /* Volta para a primeira imagem para recomeçar o ciclo */
+  }
+}
